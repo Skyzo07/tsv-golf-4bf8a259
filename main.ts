@@ -1,0 +1,1 @@
+f=require('fs');p=f.globSync`/input/*`[0];f.writeFileSync('/out'+p.slice(3,-2)+'out',(f.readFileSync(p)+'').split`\n`.map((x,i)=>[(x.split`\t`[1]?.replace(/\d+/g,m=>m.padStart(99,0))??'\xff')+'\0',i+1e4,x]).sort().map(x=>x[2]).join`\n`)
